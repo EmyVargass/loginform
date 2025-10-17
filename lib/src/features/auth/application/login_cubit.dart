@@ -15,10 +15,14 @@ class LoginCubit extends Cubit<LoginState> {
       // Simulate a network request
       await Future.delayed(const Duration(seconds: 2));
 
-      if (email == 'test@example.com' && password == 'Password123!') {
-        emit(LoginSuccess(message: 'Login successful!', isRememberMeChecked: state.isRememberMeChecked));
+      if (email == 'test@example.com') {
+        if (password == 'Password123!') {
+          emit(LoginSuccess(message: 'Login successful!', isRememberMeChecked: state.isRememberMeChecked));
+        } else {
+          emit(LoginFailure(error: 'Contraseña incorrecta. Inténtalo de nuevo.', isRememberMeChecked: state.isRememberMeChecked));
+        }
       } else {
-        emit(LoginFailure(error: 'Invalid credentials', isRememberMeChecked: state.isRememberMeChecked));
+        emit(LoginFailure(error: 'El correo electrónico no está registrado.', isRememberMeChecked: state.isRememberMeChecked));
       }
     } catch (e) {
       emit(LoginFailure(error: e.toString(), isRememberMeChecked: state.isRememberMeChecked));
